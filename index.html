@@ -249,21 +249,29 @@
 
 
     <script>
-            function scaleSite() {
-                const container = document.getElementById('container');
+        function scaleSite() {
+            const container = document.getElementById('container');
 
-                const scaleX = (window.innerWidth - 40) / 1024;
-                const scaleY = (window.innerHeight - 40) / 840;
+            const availableWidth = window.innerWidth - 40;
+            const availableHeight = window.innerHeight - 40;
 
-                const scale = Math.min(scaleX, scaleY, 1);
+            const scaleX = availableWidth / 1024;
+            const scaleY = availableHeight / 840;
 
-                container.style.transform = `scale(${scale})`;
+            const scale = Math.min(scaleX, scaleY, 1);
 
-                document.body.style.height = `${840 * scale + 40}px`;
-            }
+            container.style.transform = `scale(${scale})`;
 
-            window.addEventListener('load', scaleSite);
-            window.addEventListener('resize', scaleSite);
+            const scaledWidth = 1024 * scale;
+
+            container.style.marginLeft =
+                `${Math.max(0, (availableWidth - scaledWidth) / 2)}px`;
+
+            document.body.style.height = `${840 * scale + 40}px`;
+        }
+
+        window.addEventListener('load', scaleSite);
+        window.addEventListener('resize', scaleSite);
     </script>
 </body>
 </html>
