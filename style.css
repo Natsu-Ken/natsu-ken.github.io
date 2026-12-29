@@ -15,7 +15,7 @@ body {
     color: #000000;
     padding: 20px;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: flex-start;
     min-height: 100vh;
 }
@@ -24,7 +24,7 @@ body {
     width: 1024px;
     height: 840px;
     flex-shrink: 0;
-    transform-origin: top center;
+    transform-origin: top left;
     overflow: auto;
     background-color: #C0C0C0;
     border: 4px outset #FFFFFF;
