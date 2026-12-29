@@ -28,7 +28,9 @@
         </div>
 
         <div id="footer">
-            &copy; 2026 RESIDENT EVIL ARCHIVE. RETROACHIEVEMENTS.ORG
+            <span>© 2027 RESIDENT EVIL ARCHIVE</span>
+            <span>RETROACHIEVEMENTS.ORG</span>
+            <span>RECOMPLAUNCHER.COM</span>
         </div>
     </div>
 
@@ -79,6 +81,8 @@
                 frame.src = 'pages/ps3.html';
             } else if (page === 'zeebo') {
                 frame.src = 'pages/zeebo.html';
+            } else if (page === 'recomp') {
+                frame.src = 'pages/recomp.html';
             } else if (page === 're0ps3') {
                 frame.src = 'games/re0ps3.html';
             } else if (page === 're4ps3') {
@@ -222,7 +226,13 @@
             } else if (page === 're3dcspeedrun') {
                 frame.src = 'games/re3dcspeedrun.html';
             } else if (page === 're4zez') {
-                frame.src = 'games/re4zez.html';                
+                frame.src = 'games/re4zez.html';
+            } else if (page === 'recompres') {
+                frame.src = 'games/recompres.html';
+            } else if (page === 'recompre4me') {
+                frame.src = 'games/recompre4me.html';
+            } else if (page === 'recompred') {
+                frame.src = 'games/recompred.html';
             } else if (page === 'useful') {
                 frame.src = 'pages/useful.html';
             } else if (page === 'contacts') {
@@ -237,5 +247,23 @@
         }
     </script>
 
+
+    <script>
+            function scaleSite() {
+                const container = document.getElementById('container');
+
+                const scaleX = (window.innerWidth - 40) / 1024;
+                const scaleY = (window.innerHeight - 40) / 840;
+
+                const scale = Math.min(scaleX, scaleY, 1);
+
+                container.style.transform = `scale(${scale})`;
+
+                document.body.style.height = `${840 * scale + 40}px`;
+            }
+
+            window.addEventListener('load', scaleSite);
+            window.addEventListener('resize', scaleSite);
+    </script>
 </body>
 </html>
